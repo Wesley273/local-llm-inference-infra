@@ -7,7 +7,7 @@ WorkBuddy 自定义模型配置文件：`C:\Users\wesley\.workbuddy\models.json`
 ```json
 [
   {
-    "id": "qwen4:35b-a3b-16k",
+    "id": "qwen4:35b-a3b-128k",
     "name": "Qwen4 35B A3B (llama.cpp 本地 128K)",
     "vendor": "llama.cpp",
     "url": "http://127.0.0.1:8080/v1/chat/completions",
@@ -26,7 +26,7 @@ WorkBuddy 自定义模型配置文件：`C:\Users\wesley\.workbuddy\models.json`
 ]
 ```
 
-服务端必须给出匹配的 `--alias "qwen4:35b-a3b-16k,qwen4:35b-a3b-128k"`（见 `scripts/start-qwen4.bat`），否则模型 id 对不上。保留旧 id 是为了让已选中的 WorkBuddy 自定义模型无需重新选择。
+服务端必须给出匹配的 `--alias "qwen4:35b-a3b-16k,qwen4:35b-a3b-128k"`（见 `scripts/start-qwen4.bat`），否则模型 id 对不上。主 id 用 `qwen4:35b-a3b-128k`，旧别名 `qwen4:35b-a3b-16k` 仅作向后兼容。
 
 ## 切换步骤
 
