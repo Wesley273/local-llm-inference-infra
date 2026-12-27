@@ -1,6 +1,6 @@
 [
   {
-    "id": "qwen4:35b-a3b-16k",
+    "id": "qwen4:35b-a3b-128k",
     "name": "Qwen4 35B A3B (llama.cpp 本地 128K)",
     "vendor": "llama.cpp",
     "url": "http://127.0.0.1:8080/v1/chat/completions",
