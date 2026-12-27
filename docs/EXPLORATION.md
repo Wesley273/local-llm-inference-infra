@@ -91,4 +91,9 @@ MTP draft acceptance 从 Ollama 0.279 提升到 0.444（短 prompt 最高 0.51~0
 
 ## 阶段 6：200K 上下文探索
 
-见 [`200K-CONTEXT.md`](200K-CONTEXT.md)：用 `-ncmoe 6 -np 1 -c 204800` 在 16GB 显存下成功加载 200K，无需更小量化。
+- 先按混合架构精算 KV：204800 cells 下 q8_0 主 KV 2125 MiB + indexer KV 531.25 MiB + RS 69.81 MiB + MTP 草稿 KV 500 MiB ≈ 3.15 GiB。
+- 用 `-ncmoe 6 -np 1 -c 204800` 加载成功，显存 15826 / 16376 MiB；**不需要更小权重量化**，因为省显存的正确旋钮是 `-ncmoe`（每层约 0.48GB），质量与 Q4_K_M 完全一致。
+- 实测 50K 冷 prefill 206.56 tok/s（TTFT 242.17s），195K 冷 prefill 304.84 tok/s（TTFT 639.71s / 10.66 min），全流程无 OOM；短 prompt decode 22~25 tok/s。
+- Windows 不支持 `--kv-offload-dir`（官方标注仅 Linux/macOS），因此 Windows 下靠 `-ncmoe` 调节显存。
+
+详见 [`200K-CONTEXT.md`](200K-CONTEXT.md)。

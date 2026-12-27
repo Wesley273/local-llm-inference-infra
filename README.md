@@ -55,7 +55,10 @@ llama-server.exe ^
 |---|---|---|---|
 | Ollama（q4_0 KV） | 8.79 tok/s | ~5.66 tok/s | 13.85 GB |
 | llama.cpp 缺 cudart（静默纯 CPU） | 14.5 tok/s | 83 tok/s | 0 |
-| **llama.cpp CUDA + `--lazy-mode off`（当前）** | **19.48 tok/s** | **520.7 tok/s / TTFT 11.8s** | **15908 / 16376 MiB** |
+| llama.cpp CUDA + `--lazy-mode auto` | 12.69 tok/s | 307 tok/s | ~7.8 GB |
+| **llama.cpp CUDA + `--lazy-mode off`（当前）** | **8.4~20.9 tok/s（实测波动，最佳 19.48）** | **520.7 tok/s / TTFT 11.8s** | **15373~15908 / 16376 MiB** |
+
+> 短 prompt decode 波动主要来自 MTP 草稿接受率（0.32~0.45）与主机内存压力：13.4GB PLE 查表要常驻 RAM，Docker/微信等占内存时会被换出，速度下降。保持 4GB+ 空闲内存可稳定在高位。
 
 ---
 
@@ -107,9 +110,9 @@ llama-server.exe ^
   --host 127.0.0.1 --port 8080 --jinja
 ```
 
-- 显存占用 **15826 / 16376 MiB**（余量仅 236 MiB）
-- 200K KV 明细（q8_0）：主 KV 2125 MiB + indexer KV 531.25 MiB + recurrent state 69.81 MiB + MTP 草稿 KV 500 MiB ≈ **3.23 GiB**
-- 50K token 实测 prefill：**206.56 tok/s，TTFT 242s**
+- 显存占用 **15500~15826 / 16376 MiB**（余量 236~562 MiB）
+- 200K KV 明细（q8_0）：主 KV 2125 MiB + indexer KV 531.25 MiB + recurrent state 69.81 MiB + MTP 草稿 KV 500 MiB ≈ **3.15 GiB**
+- **195K token 实测跑通**：prefill 304.84 tok/s，TTFT 639.7s（约 10.7 分钟），无 OOM；短 prompt decode 22~25 tok/s
 - 完整分析与更大上下文/更小量化对比见 [`docs/200K-CONTEXT.md`](docs/200K-CONTEXT.md)
 
 ---

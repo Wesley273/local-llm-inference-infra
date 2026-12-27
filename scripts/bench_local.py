@@ -47,7 +47,7 @@ def main():
                 if obj.get('usage'):
                     usage = obj['usage']
                 delta = (obj.get('choices') or [{}])[0].get('delta') or {}
-                part = delta.get('content') or delta.get('reasoning') or ''
+                part = delta.get('content') or delta.get('reasoning') or delta.get('reasoning_content') or ''
                 if part:
                     if ttft is None:
                         ttft = time.time() - t0

@@ -50,10 +50,13 @@ Ollama 的 f16 KV 参考值（65536 tokens）：主 KV 1280 MiB + indexer KV 320
 
 | 测试 | prompt tokens | prefill 速度 | TTFT | 显存 |
 |---|---|---|---|---|
-| 50K 冷 prefill | 50023 | **206.56 tok/s** | 242.17 s | 15644 MiB |
-| 195K 冷 prefill | 见下方更新 | 见下方更新 | 见下方更新 | 见下方更新 |
+| 50K 冷 prefill | 50023 | 206.56 tok/s | 242.17 s | 15644 MiB |
+| **195K 冷 prefill** | **195009** | **304.84 tok/s** | **639.71 s（10.66 min）** | 15561 MiB |
+| 195K 后短 prompt decode | 50 | — | 1.85~14.58 s | 15500 MiB |
 
-> 参考：16K 配置下 4465 token 冷 prefill 为 520.7 tok/s、TTFT 11.8s；上下文变长后稀疏注意力 indexer 与 MoE 专家卸载开销上升，prefill 降到 ~200 tok/s 量级。
+195K 测试完整通过：无 OOM、无崩溃，16 个输出 token 的 decode 17.43 tok/s；短 prompt 生成 300 tokens 的 decode 22.04~25.02 tok/s。50K 那次较慢主要受首次冷启动与页缓存影响，稳定后长上下文 prefill 约 **300 tok/s**。
+
+> 参考：16K 配置下 4465 token 冷 prefill 为 520.7 tok/s、TTFT 11.8s；上下文变长后稀疏注意力 indexer 与 MoE 专家卸载开销上升，prefill 降到 ~300 tok/s 量级，200K 满上下文首 token 约 11 分钟。
 
 ## 4. 使用建议
 
