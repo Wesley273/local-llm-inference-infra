@@ -97,3 +97,12 @@ MTP draft acceptance 从 Ollama 0.279 提升到 0.444（短 prompt 最高 0.51~0
 - Windows 不支持 `--kv-offload-dir`（官方标注仅 Linux/macOS），因此 Windows 下靠 `-ncmoe` 调节显存。
 
 详见 [`200K-CONTEXT.md`](200K-CONTEXT.md)。
+
+## 阶段 7：WorkBuddy 35K tokens 400 → 日常配置升到 128K
+
+现象：WorkBuddy 5.13.2 报 `400 request (34518 tokens) exceeds the available context size (16384 tokens)`。
+
+- 服务端日志确认是 WorkBuddy 自己把整段会话历史（含 system/tools/多轮）一次性发来，实测 **34998 tokens**；`models.json` 里的 `maxInputTokens=8192` 对自定义 OpenAI 兼容模型并不构成硬性截断。
+- 修复：日常启动配置改为 `-c 131072 -ncmoe 5 -np 1`，显存 **15884 / 16376 MiB**，并用 `--alias "qwen4:35b-a3b-16k,qwen4:35b-a3b-128k"` 保留旧模型 id，WorkBuddy 无需重新选择模型。
+- 实测：34998 token 请求 prefill 174.18 s（200.93 tok/s）、生成 258 tokens（10.96 tok/s），顺利通过；同一对话后续轮次命中 slot KV 缓存，无需重复全量 prefill。
+- 同时再次发现 SD WebUI 会自动重启占约 6GB 显存，切配置前需确认 `nvidia-smi --query-compute-apps` 已清空。
