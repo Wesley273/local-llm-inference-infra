@@ -37,7 +37,7 @@ llama-server.exe ^
   --host 127.0.0.1 --port 8080 --jinja
 ```
 
-> **为什么日常从 16K 升到 128K**：WorkBuddy 5.13.2 对自定义 OpenAI 兼容模型会直接发送完整会话历史（实测 34998 tokens），并不受 `models.json` 中 `maxInputTokens=8192` 约束；16K 服务端窗口会直接 400。保留旧别名 `qwen4:35b-a3b-16k` 是为了不改动 WorkBuddy 已选中的模型 id。
+> **为什么日常从 16K 升到 128K**：WorkBuddy 5.13.2 对自定义 OpenAI 兼容模型会直接发送完整会话历史（实测 34998 tokens），并不受 `models.json` 中 `maxInputTokens=8192` 约束；16K 服务端窗口会直接 400。服务端同时保留旧别名 `qwen4:35b-a3b-16k` 作向后兼容。
 
 ### 参数说明
 
@@ -74,7 +74,7 @@ llama-server.exe ^
 ```json
 [
   {
-    "id": "qwen4:35b-a3b-16k",
+    "id": "qwen4:35b-a3b-128k",
     "name": "Qwen4 35B A3B (llama.cpp 本地 128K)",
     "vendor": "llama.cpp",
     "url": "http://127.0.0.1:8080/v1/chat/completions",
